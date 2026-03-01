@@ -1,0 +1,32 @@
+//@version=6
+strategy("Breakout Template", overlay=true)
+
+// Inputs
+breakoutLevel = input.float(0, title="Breakout Level")
+useTrailingStop = input(true, title="Use Trailing Stop")
+trailingStopDistance = input.float(1.0, title="Trailing Stop Distance", step=0.1)
+
+// Calculate High and Low
+var float highLevel = na
+var float lowLevel = na
+if (close > highest(high, 20))
+    highLevel := close
+if (close < lowest(low, 20))
+    lowLevel := close
+
+// Buy condition
+longCondition = close > breakoutLevel
+if (longCondition) 
+    strategy.entry("Long", strategy.long)
+
+// Check for Trailing Stop
+if (useTrailingStop)
+    strategy.exit("Long", "Long", trail_offset=trailingStopDistance)
+
+// Sell condition
+shortCondition = close < breakoutLevel
+if (shortCondition) 
+    strategy.entry("Short", strategy.short)
+
+// Plot Breakout Level
+plot(breakoutLevel, color=color.red, title="Breakout Level")
