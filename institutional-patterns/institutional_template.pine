@@ -1,0 +1,15 @@
+//@version=6
+indicator("Institutional Buying Pattern Detection", shorttitle="IBPD", overlay=true)
+
+// Parameters for institutional buying pattern detection
+length = input(14, title="Length")
+
+// Calculate moving averages
+ma = ta.sma(close, length)
+
+// Detect buying patterns
+buySignal = close > ma 
+
+// Plot signals
+plotshape(buySignal, style=shape.labelup, location=location.belowbar, color=color.green, size=size.small, text="Buy")
+plot(ma, color=color.blue, title="Moving Average")
